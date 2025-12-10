@@ -1,0 +1,509 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background-color: #1976d2;
+  color: white;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.75rem;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.flow-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.flow-step.active {
+  opacity: 1;
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #ddd;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.flow-step.active .step-number {
+  background: #1976d2;
+  color: white;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+}
+
+.step-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.flow-step.active .step-label {
+  color: #1976d2;
+  font-weight: 600;
+}
+
+.flow-arrow {
+  font-size: 1.5rem;
+  color: #999;
+  margin: 0 0.5rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.wallet-connection,
+.qr-scanner,
+.qr-generator,
+.payment-processor {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wallet-connection h2,
+.qr-scanner h2,
+.qr-generator h2,
+.payment-processor h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.mode-toggle {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.btn-toggle {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #1976d2;
+  border-radius: 8px;
+  background: white;
+  color: #1976d2;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-toggle:hover {
+  background: #f5f5f5;
+}
+
+.btn-toggle.active {
+  background: #1976d2;
+  color: white;
+}
+
+.qr-form {
+  margin-bottom: 1.5rem;
+}
+
+.qr-result {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #eee;
+}
+
+.qr-image-container {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.qr-image {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+}
+
+.qr-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.btn-generate,
+.btn-download,
+.btn-copy {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-generate {
+  background-color: #1976d2;
+  color: white;
+  width: 100%;
+}
+
+.btn-generate:hover {
+  background-color: #1565c0;
+}
+
+.btn-generate:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-download {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-download:hover {
+  background-color: #45a049;
+}
+
+.btn-copy {
+  background-color: #ff9800;
+  color: white;
+}
+
+.btn-copy:hover {
+  background-color: #f57c00;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.btn-connect,
+.btn-disconnect,
+.btn-scan,
+.btn-upload,
+.btn-pay,
+.btn-complete {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-connect,
+.btn-scan,
+.btn-upload,
+.btn-pay {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-connect:hover,
+.btn-scan:hover,
+.btn-upload:hover,
+.btn-pay:hover {
+  background-color: #1565c0;
+}
+
+.btn-connect:disabled,
+.btn-pay:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-disconnect {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-disconnect:hover {
+  background-color: #d32f2f;
+}
+
+.btn-complete {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-complete:hover {
+  background-color: #45a049;
+}
+
+.wallet-providers {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.wallet-hint {
+  color: #666;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.btn-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn-wallet:hover {
+  border-color: #1976d2;
+  background-color: #f5f5f5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-wallet:active {
+  transform: translateY(0);
+}
+
+.btn-hashpack {
+  border-color: #4a90e2;
+}
+
+.btn-hashpack:hover {
+  border-color: #4a90e2;
+  background-color: #e8f4fd;
+}
+
+.btn-metamask {
+  border-color: #f6851b;
+}
+
+.btn-metamask:hover {
+  border-color: #f6851b;
+  background-color: #fff5e8;
+}
+
+.wallet-icon {
+  font-size: 1.5rem;
+}
+
+.wallet-name {
+  flex: 1;
+  text-align: left;
+}
+
+.no-wallets {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.no-wallets .hint {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  color: #999;
+}
+
+.wallet-connected {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wallet-info p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+.scanner-options {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: #666;
+  font-style: italic;
+}
+
+.payment-details {
+  margin-bottom: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-row label {
+  font-weight: 500;
+  color: #555;
+}
+
+.detail-row span {
+  color: #333;
+  word-break: break-all;
+}
+
+.tx-hash {
+  font-family: monospace;
+  font-size: 0.875rem;
+}
+
+.payment-confirmation {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.confirmation-details {
+  margin-bottom: 1.5rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  color: white;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+}
+
+.error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.qr-camera-container {
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-camera {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-camera:hover {
+  background-color: #45a049;
+}
+
+.btn-stop {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-stop:hover {
+  background-color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 1rem;
+  }
+
+  .wallet-connection,
+  .qr-scanner,
+  .payment-processor {
+    padding: 1.5rem;
+  }
+
+  .scanner-options {
+    flex-direction: column;
+  }
+
+  .wallet-connected {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+

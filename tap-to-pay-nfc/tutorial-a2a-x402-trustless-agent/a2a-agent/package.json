@@ -1,0 +1,25 @@
+{
+  "name": "a2a-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:server": "tsx server.ts",
+    "start:client": "tsx client.ts"
+  },
+  "dependencies": {
+    "@a2a-js/sdk": "^0.3.4",
+    "express": "^5.1.0",
+    "server": "link:@a2a-js/sdk/server",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "tsx": "^4.20.6"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

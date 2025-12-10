@@ -1,0 +1,7 @@
+{
+  "chainId": 296,
+  "network": "testnet",
+  "identityRegistry": "0x614138C7fF8bA11acD0508Ef23c26DD816a9d8AF",
+  "reputationRegistry": "0x15cd31dC1Edf9Baf36553c2086E16f56C0c809Dc",
+  "validationRegistry": "0x7Bf6E55918764D77059a6C987A39D4CC38A1f090"
+}
